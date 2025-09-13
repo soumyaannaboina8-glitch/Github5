@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Programming Education Platform</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    background-color: #f9f9f9;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  #editor, #output, #errors, #debug, #exercises {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+  }
+  #editor {
+    height: 200px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    overflow-y: scroll;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  button {
+    background-color: #007bff; 
+    border: none; 
+    padding: 0.5rem 1rem; 
+    color: white; 
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  #exercise-list ul {
+    padding-left: 1.2rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Programming Education Platform</h1>
+  <p>Write code, get instant analysis, debug suggestions, and interactive exercises.</p>
+</header>
+
+<section id="editor-section">
+  <h2>Code Editor</h2>
+  <textarea id="editor" placeholder="Type your code here..."></textarea><br />
+  <button onclick="runAnalysis()">Analyze Code</button>
+</section>
+
+<section id="analysis-section">
+  <h2>Code Analysis & Error Detection</h2>
+  <pre id="output">Result/output will appear here...</pre>
+</section>
+
+<section id="error-section">
+  <h2>Error Detection & Debugging Suggestions</h2>
+  <pre id="errors">Errors and debug tips will appear here...</pre>
+</section>
+
+<section id="exercise-section">
+  <h2>Exercise Generation</h2>
+  <div id="exercise-list">
+    <p>Select a topic to get exercises:</p>
+    <select id="exercise-topic" onchange="generateExercises()">
+      <option value="">--Choose a topic--</option>
+      <option value="variables">Variables & Data Types</option>
+      <option value="loops">Loops</option>
+      <option value="functions">Functions</option>
+    </select>
+    <div id="exercises"></div>
+  </div>
+</section>
+
+<section id="tutorial-section">
+  <h2>Interactive Tutorial</h2>
+  <p>Step 1: Write a simple program in the editor above.</p>
+  <p>Step 2: Click "Analyze Code" to see results and suggestions.</p>
+  <p>Step 3: Choose a topic for practice exercises.</p>
+</section>
+
+<script>
+  // Dummy code analysis function (mockup)
+  function runAnalysis() {
+    const code = document.getElementById('editor').value;
+    const output = document.getElementById('output');
+    const errors = document.getElementById('errors');
+
+    // Basic checks simulated for demonstration
+    if (!code.trim()) {
+      output.textContent = '';
+      errors.textContent = 'No code entered. Please type your code to analyze.';
+      return;
+    }
+
+    if (code.includes('error')) {
+      errors.textContent = 'Error detected: Possible syntax error near "error".\nSuggestion: Check your syntax carefully.';
+      output.textContent = '';
+    } else {
+      errors.textContent = '';
+      output.textContent = 'Code looks fine! No syntax errors detected.\nDid you mean to include any specific functionality?';
+    }
+  }
+
+  // Exercise generation (mockup example)
+  function generateExercises() {
+    const topic = document.getElementById('exercise-topic').value;
+    const container = document.getElementById('exercises');
+    const exercises = {
+      variables: [
+        'Declare a variable named "age" and assign it your age.',
+        'Create a constant PI with the value 3.14.',
+        'Assign a string value to a variable named "greeting".'
+      ],
+      loops: [
+        'Write a for loop that prints numbers 1 to 5.',
+        'Create a while loop that runs 3 times.',
+        'Write a loop to iterate over an array and print each element.'
+      ],
+      functions: [
+        'Write a function named greet that prints "Hello, World!".',
+        'Create a function that takes two numbers and returns their sum.',
+        'Write a recursive function to calculate factorial of a number.'
+      ]
+    };
+
+    if (exercises[topic]) {
+      container.innerHTML = '<ul>' + exercises[topic].map(e => <li>${e}</li>).join('') + '</ul>';
+    } else {
+      container.innerHTML = '';
+    }
+  }
+</script>
+</body>
+</html>
